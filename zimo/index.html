@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZIMO · Biblioteca privada — Mind Unchained</title>
+<meta name="description" content="Biblioteca privada de David Cruz Sorto: el método $100M de Alex Hormozi, destilado. Acceso solo con invitación.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{ --negro:#0A0A0A; --negro2:#131313; --negro3:#1C1C1C; --hueso:#F5F2EA; --hueso2:#B9B3A4; --rojo:#C1121F; --rojo2:#E5383B; --linea:#2A2A2A; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{ background:var(--negro); color:var(--hueso); font-family:'Archivo',sans-serif; min-height:100vh; }
+  a{ color:var(--rojo2); }
+  header.top{ border-bottom:1px solid var(--linea); padding:18px 22px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .marca{ font-family:'Playfair Display',serif; font-weight:800; font-size:26px; letter-spacing:.5px; }
+  .marca span{ color:var(--rojo); }
+  .marca small{ display:block; font-family:'Archivo',sans-serif; font-weight:500; font-size:11px; letter-spacing:3px; color:var(--hueso2); text-transform:uppercase; margin-top:2px; }
+  .sesion{ font-size:13px; color:var(--hueso2); display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .sesion b{ color:var(--hueso); }
+  main{ max-width:860px; margin:0 auto; padding:34px 20px 80px; }
+  .vista{ display:none; }
+  .vista.activa{ display:block; }
+  .tarjeta{ background:var(--negro2); border:1px solid var(--linea); border-radius:14px; padding:30px 28px; max-width:520px; margin:26px auto; }
+  h1.titulo{ font-family:'Playfair Display',serif; font-size:34px; line-height:1.15; margin-bottom:10px; }
+  h2.seccion{ font-family:'Playfair Display',serif; font-size:26px; margin:8px 0 14px; }
+  p{ line-height:1.65; color:var(--hueso); }
+  .suave{ color:var(--hueso2); font-size:14px; }
+  label{ display:block; font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--hueso2); margin:16px 0 6px; }
+  input[type=email], input[type=password], input[type=text]{ width:100%; background:var(--negro3); border:1px solid var(--linea); border-radius:9px; color:var(--hueso); padding:13px 14px; font-size:16px; font-family:'Archivo',sans-serif; }
+  input:focus{ outline:2px solid var(--rojo); border-color:transparent; }
+  .btn{ display:inline-block; background:var(--rojo); color:#fff; border:none; border-radius:9px; padding:13px 22px; font-size:15px; font-weight:700; font-family:'Archivo',sans-serif; cursor:pointer; margin-top:18px; }
+  .btn:hover{ background:var(--rojo2); }
+  .btn.sec{ background:transparent; border:1px solid var(--linea); color:var(--hueso); }
+  .btn.sec:hover{ border-color:var(--rojo); }
+  .btn.chico{ padding:8px 14px; font-size:13px; margin-top:0; }
+  .btn:disabled{ opacity:.5; cursor:wait; }
+  .btn-google{ width:100%; background:var(--hueso); color:#111; display:flex; align-items:center; justify-content:center; gap:10px; margin-top:6px; }
+  .btn-google:hover{ background:#fff; }
+  .divisor{ text-align:center; color:var(--hueso2); font-size:12px; letter-spacing:2px; margin:22px 0 4px; text-transform:uppercase; }
+  .tabs{ display:flex; gap:8px; margin-bottom:6px; }
+  .tab{ flex:1; text-align:center; padding:11px; border:1px solid var(--linea); border-radius:9px; cursor:pointer; font-weight:700; font-size:14px; color:var(--hueso2); background:transparent; }
+  .tab.on{ background:var(--negro3); color:var(--hueso); border-color:var(--rojo); }
+  .error{ background:#3A0D10; border:1px solid var(--rojo); color:#FFD7D9; border-radius:9px; padding:12px 14px; font-size:14px; margin-top:16px; display:none; }
+  .okmsg{ background:#0F2E1A; border:1px solid #1F7A44; color:#C9F2D8; border-radius:9px; padding:12px 14px; font-size:14px; margin-top:16px; display:none; }
+  .codigo-input{ text-align:center; font-size:26px !important; letter-spacing:6px; text-transform:uppercase; font-weight:700; }
+  .libro{ background:var(--negro2); border:1px solid var(--linea); border-radius:14px; padding:24px; margin-bottom:18px; }
+  .libro h3{ font-family:'Playfair Display',serif; font-size:23px; margin-bottom:6px; }
+  .libro .autor{ color:var(--hueso2); font-size:13px; margin-bottom:8px; }
+  .etiqueta{ display:inline-block; font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:5px 10px; border-radius:20px; }
+  .etiqueta.listo{ background:#0F2E1A; color:#7BE2A0; border:1px solid #1F7A44; }
+  .etiqueta.pronto{ background:#2E230F; color:#E8C87B; border:1px solid #7A5C1F; }
+  .capitulos{ list-style:none; margin-top:8px; }
+  .capitulos li{ border:1px solid var(--linea); background:var(--negro2); border-radius:11px; padding:16px 18px; margin-bottom:10px; cursor:pointer; display:flex; justify-content:space-between; gap:12px; align-items:baseline; }
+  .capitulos li:hover{ border-color:var(--rojo); }
+  .capitulos .num{ color:var(--rojo2); font-weight:700; font-size:13px; min-width:30px; }
+  .capitulos .ct{ font-weight:600; flex:1; }
+  .capitulos .cs{ color:var(--hueso2); font-size:12px; white-space:nowrap; }
+  .lector{ background:var(--negro2); border:1px solid var(--linea); border-radius:14px; padding:36px 32px; }
+  .lector h2{ font-family:'Playfair Display',serif; font-size:29px; line-height:1.25; margin-bottom:4px; }
+  .lector .sub{ color:var(--hueso2); font-size:13px; margin-bottom:22px; }
+  .lector .cuerpo p{ margin-bottom:15px; font-size:16.5px; }
+  .lector .cuerpo h3{ font-family:'Playfair Display',serif; font-size:21px; margin:26px 0 10px; color:var(--hueso); }
+  .lector .cuerpo h4{ font-size:16px; margin:20px 0 8px; }
+  .lector .cuerpo ul, .lector .cuerpo ol{ margin:0 0 15px 22px; }
+  .lector .cuerpo li{ margin-bottom:8px; line-height:1.6; }
+  .lector .cuerpo strong{ color:#fff; }
+  .lector .cuerpo code{ background:var(--negro3); padding:1px 6px; border-radius:5px; font-size:14px; }
+  .tabla-wrap{ overflow-x:auto; margin-bottom:16px; }
+  .lector table{ border-collapse:collapse; width:100%; font-size:14px; }
+  .lector th, .lector td{ border:1px solid var(--linea); padding:9px 11px; text-align:left; vertical-align:top; }
+  .lector th{ background:var(--negro3); }
+  .navcap{ display:flex; justify-content:space-between; gap:12px; margin-top:26px; flex-wrap:wrap; }
+  table.buzon{ width:100%; border-collapse:collapse; font-size:14px; }
+  table.buzon th, table.buzon td{ border:1px solid var(--linea); padding:10px; text-align:left; vertical-align:top; }
+  table.buzon th{ background:var(--negro3); }
+  .cod{ font-size:19px; font-weight:800; letter-spacing:3px; color:#FFD7D9; white-space:nowrap; }
+  .pill{ font-size:11px; font-weight:700; letter-spacing:1px; padding:3px 9px; border-radius:14px; text-transform:uppercase; }
+  .pill.pendiente{ background:#2E230F; color:#E8C87B; }
+  .pill.enviado{ background:#10263A; color:#8BC7F2; }
+  .pill.activado{ background:#0F2E1A; color:#7BE2A0; }
+  .acciones{ display:flex; gap:6px; flex-wrap:wrap; }
+  footer{ border-top:1px solid var(--linea); padding:22px; text-align:center; color:var(--hueso2); font-size:12.5px; }
+  .cargando{ text-align:center; color:var(--hueso2); padding:50px 0; font-size:15px; }
+  @media (max-width:600px){ .lector{ padding:26px 19px; } h1.titulo{ font-size:27px; } .tarjeta{ padding:24px 19px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="marca">ZI<span>MO</span><small>Biblioteca privada · Mind Unchained</small></div>
+  <div class="sesion" id="sesion"></div>
+</header>
+
+<main>
+  <div class="cargando" id="cargando">Cargando la biblioteca…</div>
+
+  <!-- VISTA: ACCESO -->
+  <section class="vista" id="v-acceso">
+    <div class="tarjeta">
+      <h1 class="titulo">El método $100M,<br>destilado.</h1>
+      <p class="suave">Esta es la biblioteca privada de David Cruz Sorto: los libros de Alex Hormozi convertidos en reglas operativas, página por página. El acceso es solo con invitación — crea tu cuenta y David decide quién entra.</p>
+      <button class="btn btn-google" id="btn-google">
+        <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+        Continuar con Google
+      </button>
+      <div class="divisor">o con tu correo</div>
+      <div class="tabs">
+        <button class="tab on" id="tab-entrar">Entrar</button>
+        <button class="tab" id="tab-crear">Crear cuenta</button>
+      </div>
+      <form id="form-auth">
+        <div id="campo-nombre" style="display:none">
+          <label for="in-nombre">Tu nombre</label>
+          <input type="text" id="in-nombre" autocomplete="name" placeholder="¿Cómo te llamas?">
+        </div>
+        <label for="in-email">Correo</label>
+        <input type="email" id="in-email" autocomplete="email" required placeholder="tucorreo@ejemplo.com">
+        <label for="in-pass">Contraseña</label>
+        <input type="password" id="in-pass" autocomplete="current-password" required placeholder="••••••••">
+        <button class="btn" type="submit" id="btn-auth" style="width:100%">Entrar</button>
+      </form>
+      <div class="error" id="auth-error"></div>
+      <div class="okmsg" id="auth-ok"></div>
+      <p class="suave" style="margin-top:18px">¿Ya tienes cuenta pero aún no tu código? Entra y solicítalo: tu petición llega directo al buzón de David.</p>
+    </div>
+  </section>
+
+  <!-- VISTA: PUERTA (sin acceso aún) -->
+  <section class="vista" id="v-puerta">
+    <div class="tarjeta">
+      <h1 class="titulo">Ya tienes cuenta.<br>Falta tu código.</h1>
+      <p>Esta biblioteca se abre con un código personal que entrega David. Así funciona:</p>
+      <p class="suave" style="margin-top:10px">1. Solicitas tu código con el botón.<br>2. Tu solicitud llega al buzón de David, con tu correo.<br>3. Si David te aprueba, te manda el código a tu correo.<br>4. Lo escribes aquí y la biblioteca se abre para ti, para siempre.</p>
+      <div id="zona-solicitar">
+        <button class="btn" id="btn-solicitar" style="width:100%">Solicitar mi código de acceso</button>
+      </div>
+      <div class="okmsg" id="puerta-ok"></div>
+      <div class="divisor">¿Ya tienes tu código?</div>
+      <form id="form-codigo">
+        <label for="in-codigo">Código de acceso</label>
+        <input type="text" id="in-codigo" class="codigo-input" autocomplete="off" placeholder="••••••••" maxlength="10">
+        <button class="btn" type="submit" style="width:100%">Abrir la biblioteca</button>
+      </form>
+      <div class="error" id="codigo-error"></div>
+    </div>
+  </section>
+
+  <!-- VISTA: BIBLIOTECA -->
+  <section class="vista" id="v-biblioteca">
+    <h2 class="seccion">La biblioteca</h2>
+    <p class="suave" style="margin-bottom:20px">Síntesis original de cada libro, en nuestras palabras — nunca el texto del libro. Crédito siempre a su autor: Alex Hormozi.</p>
+    <div id="libros"></div>
+    <div id="zona-caps" style="display:none">
+      <button class="btn sec chico" id="btn-volver-libros">← Todos los libros</button>
+      <h2 class="seccion" id="libro-titulo" style="margin-top:16px"></h2>
+      <p class="suave" id="libro-nota"></p>
+      <ul class="capitulos" id="lista-caps" style="margin-top:16px"></ul>
+    </div>
+  </section>
+
+  <!-- VISTA: LECTOR -->
+  <section class="vista" id="v-lector">
+    <button class="btn sec chico" id="btn-volver-caps">← Índice del libro</button>
+    <div class="lector" style="margin-top:16px">
+      <h2 id="lec-titulo"></h2>
+      <div class="sub" id="lec-sub"></div>
+      <div class="cuerpo" id="lec-cuerpo"></div>
+      <div class="navcap">
+        <button class="btn sec chico" id="btn-ant">← Anterior</button>
+        <button class="btn sec chico" id="btn-sig">Siguiente →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISTA: BUZÓN DE DAVID -->
+  <section class="vista" id="v-buzon">
+    <h2 class="seccion">Buzón de accesos</h2>
+    <p class="suave" style="margin-bottom:16px">Cada solicitud trae su código. Si apruebas a la persona, mándale el código a su correo (botón «Enviar por correo») y marca la solicitud como enviada. Cuando ella lo escriba en la web, su estado pasa a «activado» solo.</p>
+    <div style="overflow-x:auto"><table class="buzon">
+      <thead><tr><th>Fecha</th><th>Persona</th><th>Código</th><th>Estado</th><th>Acciones</th></tr></thead>
+      <tbody id="buzon-body"></tbody>
+    </table></div>
+    <h2 class="seccion" style="margin-top:34px">Personas con acceso</h2>
+    <div id="lista-accesos"></div>
+  </section>
+</main>
+
+<footer>ZIMO · Biblioteca privada de David Cruz Sorto — Mind Unchained · «No pienses como todos. Piensa por ti.»</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithPopup, GoogleAuthProvider, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, addDoc, query, where, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* === CONFIGURACIÓN (la rellena Baxter al crear el proyecto) === */
+const firebaseConfig = {
+  apiKey: "AIzaSyBpb-TYysijF0hINqVj1vNGbbYerZgWBaA",
+  authDomain: "zimo-biblioteca.firebaseapp.com",
+  projectId: "zimo-biblioteca",
+  storageBucket: "zimo-biblioteca.firebasestorage.app",
+  messagingSenderId: "159007008454",
+  appId: "1:159007008454:web:b6c9e0426af707e35b59c7"
+};
+const ADMIN_EMAIL = "agenttnlgco@gmail.com";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const $ = id => document.getElementById(id);
+const VISTAS = ["v-acceso", "v-puerta", "v-biblioteca", "v-lector", "v-buzon"];
+function mostrar(id){
+  $("cargando").style.display = "none";
+  VISTAS.forEach(v => $(v).classList.toggle("activa", v === id));
+  window.scrollTo(0, 0);
+}
+function errorAuth(msg){ const e = $("auth-error"); e.textContent = msg; e.style.display = "block"; }
+function okAuth(msg){ const e = $("auth-ok"); e.textContent = msg; e.style.display = "block"; }
+
+let usuario = null, esAdmin = false, tieneAcceso = false;
+let libroActual = null, capsActuales = [], capActual = -1;
+
+async function sha256(txt){
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+function generarCodigo(){
+  const alfabeto = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  let c = "";
+  const arr = new Uint32Array(8); crypto.getRandomValues(arr);
+  arr.forEach(n => c += alfabeto[n % alfabeto.length]);
+  return c;
+}
+
+/* ---------- Sesión / cabecera ---------- */
+function pintarSesion(){
+  const s = $("sesion");
+  if(!usuario){ s.innerHTML = ""; return; }
+  s.innerHTML = `<span>Sesión: <b>${usuario.email}</b></span>
+    ${esAdmin ? '<button class="btn sec chico" id="h-buzon">Buzón</button><button class="btn sec chico" id="h-biblio">Biblioteca</button>' : ""}
+    <button class="btn sec chico" id="h-salir">Salir</button>`;
+  $("h-salir").onclick = () => signOut(auth);
+  if(esAdmin){
+    $("h-buzon").onclick = () => { mostrar("v-buzon"); cargarBuzon(); };
+    $("h-biblio").onclick = () => { mostrar("v-biblioteca"); cargarLibros(); };
+  }
+}
+
+/* ---------- Flujo principal ---------- */
+onAuthStateChanged(auth, async (user) => {
+  usuario = user;
+  if(!user){ esAdmin = false; tieneAcceso = false; pintarSesion(); mostrar("v-acceso"); return; }
+  esAdmin = (user.email === ADMIN_EMAIL);
+  // Asegurar su ficha de usuario
+  const ref = doc(db, "users", user.uid);
+  const snap = await getDoc(ref);
+  if(!snap.exists()){
+    await setDoc(ref, { email: user.email, name: user.displayName || "", approved: false, createdAt: serverTimestamp() });
+  }
+  const datos = (await getDoc(ref)).data() || {};
+  let acceso = esAdmin || datos.approved === true;
+  if(!acceso){
+    const act = await getDoc(doc(db, "activations", user.uid));
+    acceso = act.exists();
+  }
+  tieneAcceso = acceso;
+  pintarSesion();
+  if(esAdmin) cargarBuzon();
+  if(acceso){ mostrar("v-biblioteca"); cargarLibros(); }
+  else { mostrar("v-puerta"); revisarSolicitud(); }
+});
+
+/* ---------- Acceso: Google y correo ---------- */
+let modo = "entrar";
+$("tab-entrar").onclick = () => fijarModo("entrar");
+$("tab-crear").onclick = () => fijarModo("crear");
+function fijarModo(m){
+  modo = m;
+  $("tab-entrar").classList.toggle("on", m === "entrar");
+  $("tab-crear").classList.toggle("on", m === "crear");
+  $("campo-nombre").style.display = m === "crear" ? "block" : "none";
+  $("btn-auth").textContent = m === "crear" ? "Crear mi cuenta" : "Entrar";
+  $("in-pass").autocomplete = m === "crear" ? "new-password" : "current-password";
+}
+$("btn-google").onclick = async () => {
+  $("auth-error").style.display = "none";
+  try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+  catch(e){ errorAuth("No se pudo entrar con Google. Inténtalo de nuevo o usa tu correo."); }
+};
+$("form-auth").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  $("auth-error").style.display = "none"; $("auth-ok").style.display = "none";
+  const email = $("in-email").value.trim(), pass = $("in-pass").value;
+  const btn = $("btn-auth"); btn.disabled = true;
+  try {
+    if(modo === "crear"){
+      const cred = await createUserWithEmailAndPassword(auth, email, pass);
+      const nombre = $("in-nombre").value.trim();
+      if(nombre) await updateProfile(cred.user, { displayName: nombre });
+      okAuth("Cuenta creada. Ahora solicita tu código de acceso.");
+    } else {
+      await signInWithEmailAndPassword(auth, email, pass);
+    }
+  } catch(e){
+    const msgs = {
+      "auth/email-already-in-use": "Ese correo ya tiene cuenta. Toca «Entrar».",
+      "auth/invalid-credential": "Correo o contraseña incorrectos.",
+      "auth/wrong-password": "Contraseña incorrecta.",
+      "auth/user-not-found": "No existe una cuenta con ese correo. Toca «Crear cuenta».",
+      "auth/weak-password": "La contraseña necesita al menos 6 caracteres.",
+      "auth/invalid-email": "Ese correo no se ve válido."
+    };
+    errorAuth(msgs[e.code] || "Algo salió mal. Inténtalo de nuevo.");
+  }
+  btn.disabled = false;
+});
+
+/* ---------- Puerta: solicitud y código ---------- */
+async function revisarSolicitud(){
+  const q = query(collection(db, "requests"), where("uid", "==", usuario.uid));
+  const res = await getDocs(q);
+  const zona = $("zona-solicitar"), ok = $("puerta-ok");
+  if(!res.empty){
+    const r = res.docs[0].data();
+    zona.style.display = "none";
+    ok.style.display = "block";
+    ok.textContent = r.status === "enviado"
+      ? "Tu código va en camino: David ya lo envió (o está por enviarlo) a tu correo. Escríbelo abajo."
+      : "Tu solicitud ya está en el buzón de David. Cuando te apruebe, te mandará el código a tu correo.";
+  } else {
+    zona.style.display = "block"; ok.style.display = "none";
+  }
+}
+$("btn-solicitar").onclick = async () => {
+  const btn = $("btn-solicitar"); btn.disabled = true; btn.textContent = "Enviando tu solicitud…";
+  try {
+    const codigo = generarCodigo();
+    const hash = await sha256(codigo);
+    await addDoc(collection(db, "requests"), {
+      uid: usuario.uid, email: usuario.email, name: usuario.displayName || "",
+      code: codigo, codeHash: hash, status: "pendiente", createdAt: serverTimestamp()
+    });
+    await setDoc(doc(db, "codes", hash), { email: usuario.email, uid: usuario.uid, createdAt: serverTimestamp() });
+    revisarSolicitud();
+  } catch(e){
+    btn.disabled = false; btn.textContent = "Solicitar mi código de acceso";
+    alert("No se pudo enviar la solicitud. Inténtalo de nuevo.");
+  }
+};
+$("form-codigo").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const err = $("codigo-error"); err.style.display = "none";
+  const codigo = $("in-codigo").value.trim().toUpperCase();
+  if(codigo.length < 6){ err.textContent = "Escribe el código completo."; err.style.display = "block"; return; }
+  try {
+    const hash = await sha256(codigo);
+    const snap = await getDoc(doc(db, "codes", hash));
+    if(!snap.exists() || snap.data().email !== usuario.email){
+      err.textContent = "Ese código no coincide con tu cuenta. Revisa el correo que te mandó David y cópialo tal cual.";
+      err.style.display = "block"; return;
+    }
+    await setDoc(doc(db, "activations", usuario.uid), { email: usuario.email, codeHash: hash, at: serverTimestamp() });
+    const q = query(collection(db, "requests"), where("uid", "==", usuario.uid));
+    const res = await getDocs(q);
+    res.forEach(d => updateDoc(d.ref, { status: "activado" }));
+    location.reload();
+  } catch(e){
+    err.textContent = "Algo salió mal al verificar. Inténtalo de nuevo."; err.style.display = "block";
+  }
+});
+
+/* ---------- Biblioteca ---------- */
+let librosCargados = false;
+async function cargarLibros(){
+  if(librosCargados) return; librosCargados = true;
+  const cont = $("libros"); cont.innerHTML = "";
+  const snap = await getDocs(query(collection(db, "books"), orderBy("order")));
+  snap.forEach(d => {
+    const b = d.data();
+    const div = document.createElement("div"); div.className = "libro";
+    div.innerHTML = `<span class="etiqueta ${b.status === "listo" ? "listo" : "pronto"}">${b.status === "listo" ? "Disponible" : "En camino"}</span>
+      <h3 style="margin-top:12px">${b.title}</h3>
+      <div class="autor">${b.author || ""}</div>
+      <p class="suave">${b.note || ""}</p>
+      ${b.status === "listo" ? '<button class="btn chico">Leer ahora →</button>' : ""}`;
+    if(b.status === "listo") div.querySelector("button").onclick = () => abrirLibro(d.id, b);
+    cont.appendChild(div);
+  });
+}
+async function abrirLibro(id, b){
+  libroActual = { id, ...b };
+  $("zona-caps").style.display = "block";
+  $("libros").style.display = "none";
+  $("libro-titulo").textContent = b.title;
+  $("libro-nota").textContent = b.note || "";
+  const lista = $("lista-caps"); lista.innerHTML = '<li style="cursor:default">Cargando capítulos…</li>';
+  const snap = await getDocs(query(collection(db, "books", id, "chapters"), orderBy("order")));
+  capsActuales = [];
+  lista.innerHTML = "";
+  snap.forEach(d => {
+    const c = { id: d.id, ...d.data() };
+    capsActuales.push(c);
+    const li = document.createElement("li");
+    li.innerHTML = `<span class="num">${String(c.order).padStart(2, "0")}</span><span class="ct">${c.title}</span><span class="cs">${c.subtitle || ""}</span>`;
+    li.onclick = () => abrirCapitulo(capsActuales.indexOf(c));
+    lista.appendChild(li);
+  });
+}
+$("btn-volver-libros").onclick = () => { $("zona-caps").style.display = "none"; $("libros").style.display = "block"; };
+function abrirCapitulo(i){
+  capActual = i;
+  const c = capsActuales[i];
+  $("lec-titulo").textContent = c.title;
+  $("lec-sub").textContent = c.subtitle || "";
+  $("lec-cuerpo").innerHTML = c.html;
+  $("btn-ant").style.visibility = i > 0 ? "visible" : "hidden";
+  $("btn-sig").style.visibility = i < capsActuales.length - 1 ? "visible" : "hidden";
+  mostrar("v-lector");
+}
+$("btn-ant").onclick = () => abrirCapitulo(capActual - 1);
+$("btn-sig").onclick = () => abrirCapitulo(capActual + 1);
+$("btn-volver-caps").onclick = () => mostrar("v-biblioteca");
+
+/* ---------- Buzón de David ---------- */
+let buzonActivo = false;
+function cargarBuzon(){
+  if(buzonActivo) return; buzonActivo = true;
+  const q = query(collection(db, "requests"), orderBy("createdAt", "desc"));
+  onSnapshot(q, (snap) => {
+    const tb = $("buzon-body"); tb.innerHTML = "";
+    if(snap.empty){ tb.innerHTML = '<tr><td colspan="5" class="suave">Aún no hay solicitudes. Cuando alguien pida acceso, aparece aquí con su código.</td></tr>'; }
+    snap.forEach(d => {
+      const r = d.data();
+      const fecha = r.createdAt && r.createdAt.toDate ? r.createdAt.toDate().toLocaleString("es") : "";
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${fecha}</td>
+        <td><b>${r.name || ""}</b><br><span class="suave">${r.email}</span></td>
+        <td><span class="cod">${r.code}</span></td>
+        <td><span class="pill ${r.status}">${r.status}</span></td>
+        <td><div class="acciones">
+          <a class="btn sec chico" style="text-decoration:none" href="mailto:${r.email}?subject=${encodeURIComponent("Tu código de acceso a la biblioteca ZIMO")}&body=${encodeURIComponent("Hola " + (r.name || "") + ",\n\nTe apruebo el acceso a mi biblioteca privada ZIMO.\n\nTu código es: " + r.code + "\n\nEntra a https://d-art222.github.io/zimo/ , crea tu cuenta o entra con este mismo correo, y escribe el código.\n\n— David Cruz Sorto · Mind Unchained")}">Enviar por correo</a>
+          <button class="btn sec chico" data-copiar="${r.code}">Copiar código</button>
+          ${r.status === "pendiente" ? `<button class="btn chico" data-enviado="${d.id}">Marcar enviado</button>` : ""}
+        </div></td>`;
+      tb.appendChild(tr);
+    });
+    tb.querySelectorAll("[data-copiar]").forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.dataset.copiar); b.textContent = "¡Copiado!"; setTimeout(() => b.textContent = "Copiar código", 1500); });
+    tb.querySelectorAll("[data-enviado]").forEach(b => b.onclick = () => updateDoc(doc(db, "requests", b.dataset.enviado), { status: "enviado" }));
+  });
+  // Personas con acceso (activaciones + aprobados manuales)
+  onSnapshot(collection(db, "users"), async (snap) => {
+    const cont = $("lista-accesos"); cont.innerHTML = "";
+    const acts = await getDocs(collection(db, "activations"));
+    const conActivacion = new Set(); acts.forEach(a => conActivacion.add(a.id));
+    snap.forEach(d => {
+      const u = d.data();
+      const activo = u.approved === true || conActivacion.has(d.id);
+      const div = document.createElement("div"); div.className = "libro"; div.style.padding = "16px 20px";
+      div.innerHTML = `<b>${u.name || ""}</b> <span class="suave">${u.email}</span>
+        <span class="pill ${activo ? "activado" : "pendiente"}" style="margin-left:8px">${activo ? "con acceso" : "sin acceso"}</span>
+        <div class="acciones" style="margin-top:10px">
+          ${activo
+            ? `<button class="btn sec chico" data-revocar="${d.id}">Revocar acceso</button>`
+            : `<button class="btn chico" data-aprobar="${d.id}">Aprobar sin código</button>`}
+        </div>`;
+      cont.appendChild(div);
+    });
+    cont.querySelectorAll("[data-aprobar]").forEach(b => b.onclick = () => updateDoc(doc(db, "users", b.dataset.aprobar), { approved: true }));
+    cont.querySelectorAll("[data-revocar]").forEach(b => b.onclick = async () => {
+      await updateDoc(doc(db, "users", b.dataset.revocar), { approved: false });
+      await deleteDoc(doc(db, "activations", b.dataset.revocar));
+    });
+  });
+}
+</script>
+</body>
+</html>
