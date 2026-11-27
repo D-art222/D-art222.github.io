@@ -3,97 +3,174 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cooltechsolutions — Promociones | Aire Acondicionado en Gainesville, GA</title>
-<meta name="description" content="Promociones de Cooltechsolutions: limpieza completa de tu aire por $125, inspección de regalo, referidos y plan anual. Gainesville y alrededores.">
+<title>Cooltechsolutions — Tu aire como nuevo por $125 | Gainesville, GA</title>
+<meta name="description" content="Limpieza completa de tu aire acondicionado por $125 (valor real $425). Solo las primeras 8 casas. Cooltechsolutions, Gainesville y alrededores.">
 <style>
-  :root{ --azul:#0b5fa5; --azul-osc:#083b66; --negro:#0a0f14; --hueso:#f5f7fa; --rojo:#c1121f; --gris:#5b6b7a; }
+  :root{ --azul:#0b5fa5; --azul-osc:#083b66; --negro:#0a0f14; --hueso:#f5f7fa; --rojo:#c1121f; --gris:#5b6b7a; --verde:#12753f; }
   *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:'Segoe UI',Arial,Helvetica,sans-serif;background:var(--hueso);color:var(--negro);line-height:1.5}
-  header{background:linear-gradient(135deg,var(--negro),var(--azul-osc));color:#fff;padding:34px 20px 28px;text-align:center}
-  header .logo{font-size:15px;letter-spacing:3px;color:#9fd0ff;font-weight:700}
-  header h1{font-size:32px;line-height:1.15;margin:8px 0 6px}
-  header p{color:#d7e7f5;font-size:16px}
-  .wrap{max-width:760px;margin:0 auto;padding:22px 16px 40px}
-  .hero{background:#fff;border:2px solid var(--azul);border-radius:14px;padding:22px;margin-bottom:18px;box-shadow:0 4px 18px rgba(8,59,102,.10)}
-  .hero .tag{display:inline-block;background:var(--rojo);color:#fff;font-weight:700;font-size:13px;padding:4px 10px;border-radius:20px;letter-spacing:1px}
-  .hero h2{font-size:26px;margin:10px 0 4px;color:var(--azul-osc)}
-  .precios{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:10px 0}
-  .precio{font-size:52px;font-weight:800;color:var(--azul)}
-  .valor{font-size:19px;color:var(--gris)}
+  body{font-family:'Segoe UI',Arial,Helvetica,sans-serif;background:var(--hueso);color:var(--negro);line-height:1.55}
+  header{background:linear-gradient(135deg,var(--negro),var(--azul-osc));color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+  header .logo{letter-spacing:3px;color:#9fd0ff;font-weight:800;font-size:15px}
+  header a{color:#fff;font-weight:800;text-decoration:none;font-size:18px}
+  .hero{background:linear-gradient(160deg,#ffffff,#e8f2fa);text-align:center;padding:38px 20px 30px;border-bottom:3px solid var(--azul)}
+  .hero .tag{display:inline-block;background:var(--rojo);color:#fff;font-weight:700;font-size:13px;padding:5px 12px;border-radius:20px;letter-spacing:1px}
+  .hero h1{font-size:36px;line-height:1.12;margin:14px auto 8px;max-width:640px;color:var(--azul-osc)}
+  .hero p.sub{font-size:18px;color:#33424f;max-width:560px;margin:0 auto}
+  .precios{display:flex;justify-content:center;align-items:baseline;gap:16px;flex-wrap:wrap;margin:18px 0 4px}
+  .precio{font-size:64px;font-weight:800;color:var(--azul);line-height:1}
+  .valor{font-size:18px;color:var(--gris);text-align:left}
   .valor b{color:var(--negro)}
-  ul.pila{list-style:none;margin:12px 0}
-  ul.pila li{padding:7px 0;border-bottom:1px dashed #cfdce8;display:flex;justify-content:space-between;gap:10px}
-  ul.pila li span:last-child{font-weight:700;white-space:nowrap}
-  .btn{display:block;text-align:center;background:var(--azul);color:#fff;text-decoration:none;font-weight:800;font-size:19px;padding:15px 14px;border-radius:10px;margin-top:16px}
-  .btn:active{background:var(--azul-osc)}
-  .btn small{display:block;font-weight:400;font-size:13px;color:#cfe7ff;margin-top:2px}
+  .ahorro{font-size:19px;font-weight:800;color:var(--verde)}
+  .btn{display:inline-block;background:var(--azul);color:#fff;text-decoration:none;font-weight:800;font-size:20px;padding:16px 26px;border-radius:10px;margin-top:18px;box-shadow:0 6px 18px rgba(11,95,165,.35)}
+  .btn small{display:block;font-weight:400;font-size:13.5px;color:#cfe7ff;margin-top:3px}
+  .wrap{max-width:760px;margin:0 auto;padding:26px 16px 42px}
+  h2.sec{font-size:24px;color:var(--azul-osc);margin:26px 0 12px;text-align:center}
+  .dolores{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:620px){.dolores{grid-template-columns:1fr 1fr 1fr}}
+  .dolor{background:#fff;border-left:4px solid var(--rojo);border-radius:8px;padding:15px}
+  .dolor h3{font-size:16.5px;margin-bottom:5px}
+  .dolor p{font-size:14.5px;color:#33424f}
+  .pila-card{background:#fff;border:2px solid var(--azul);border-radius:14px;padding:22px;box-shadow:0 4px 18px rgba(8,59,102,.10)}
+  ul.pila{list-style:none}
+  ul.pila li{padding:11px 0;border-bottom:1px dashed #cfdce8}
+  ul.pila li .fila{display:flex;justify-content:space-between;gap:10px;font-size:16.5px}
+  ul.pila li .fila b:last-child{white-space:nowrap}
+  ul.pila li p{font-size:14px;color:var(--gris);margin-top:2px}
+  .total{display:flex;justify-content:space-between;font-size:20px;font-weight:800;padding-top:14px;color:var(--azul-osc)}
+  .pasos{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:620px){.pasos{grid-template-columns:1fr 1fr 1fr}}
+  .paso{background:#fff;border-radius:10px;padding:16px;text-align:center;border:1px solid #d9e4ee}
+  .paso .n{font-size:26px;font-weight:800;color:var(--azul)}
+  .paso p{font-size:14.5px;color:#33424f}
   .grid{display:grid;grid-template-columns:1fr;gap:14px}
-  @media(min-width:620px){.grid{grid-template-columns:1fr 1fr 1fr}}
+  @media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
   .card{background:#fff;border-radius:12px;padding:18px;border:1px solid #d9e4ee}
   .card h3{font-size:17px;color:var(--azul-osc);margin-bottom:6px}
   .card p{font-size:14.5px;color:#33424f}
-  .card .big{font-size:22px;font-weight:800;color:var(--azul)}
-  section.servicios{margin-top:26px;background:#fff;border-radius:12px;padding:20px;border:1px solid #d9e4ee}
-  section.servicios h3{color:var(--azul-osc);font-size:19px;margin-bottom:8px}
-  section.servicios p{color:#33424f;font-size:15px}
-  footer{text-align:center;color:var(--gris);font-size:14px;padding:8px 16px 34px}
-  footer .tel{font-size:22px;font-weight:800;color:var(--azul-osc);text-decoration:none}
+  .card .big{font-size:21px;font-weight:800;color:var(--azul);margin-top:4px}
+  .honesto{background:#eef7f0;border:1.5px solid var(--verde);border-radius:12px;padding:20px;text-align:center}
+  .honesto h3{color:var(--verde);font-size:20px;margin-bottom:6px}
+  .honesto p{color:#2c4634;font-size:15.5px;max-width:560px;margin:0 auto}
+  .faq{background:#fff;border-radius:12px;padding:20px;border:1px solid #d9e4ee}
+  .faq h3{color:var(--azul-osc);margin-bottom:4px;font-size:16.5px}
+  .faq p{font-size:14.5px;color:#33424f;margin-bottom:14px}
+  .cierre{text-align:center;margin-top:30px}
+  footer{text-align:center;color:var(--gris);font-size:14px;padding:10px 16px 36px}
+  footer .tel{font-size:23px;font-weight:800;color:var(--azul-osc);text-decoration:none}
 </style>
 </head>
 <body>
 <header>
   <div class="logo">COOLTECHSOLUTIONS</div>
-  <h1>Promociones de la casa</h1>
-  <p>Aire acondicionado y calefacción · Gainesville y alrededores</p>
+  <a href="tel:+16786306719">📞 678-630-6719</a>
 </header>
+
+<div class="hero">
+  <span class="tag">PRECIO DE INVIERNO · SOLO LAS PRIMERAS 8 CASAS</span>
+  <h1>Tu aire como nuevo, por menos de lo que cuesta una salida a comer</h1>
+  <p class="sub">Limpieza completa de tu sistema de aire acondicionado: adentro, afuera e inspección total. Sin sorpresas, sin cargos escondidos.</p>
+  <div class="precios">
+    <div class="precio">$125</div>
+    <div class="valor">Valor real por separado: <b>$425</b><br>En temporada alta: <b>$400</b></div>
+  </div>
+  <div class="ahorro">Hoy te ahorras $300</div>
+  <br>
+  <a class="btn" href="sms:+16786306719?&amp;body=COOLTECH">QUIERO MI LIMPIEZA — MANDAR «COOLTECH»
+    <small>Toca aquí: tu mensajero se abre con la palabra lista. Solo manda el texto.</small>
+  </a>
+</div>
 
 <div class="wrap">
 
-  <div class="hero">
-    <span class="tag">SOLO LAS PRIMERAS 8 CASAS</span>
-    <h2>Limpieza completa de tu aire — precio de invierno</h2>
-    <div class="precios">
-      <div class="precio">$125</div>
-      <div class="valor">Valor real: <b>$425</b> · En temporada alta: <b>$400</b></div>
+  <h2 class="sec">¿Te suena familiar?</h2>
+  <div class="dolores">
+    <div class="dolor">
+      <h3>❄️ El aire ya no enfría como antes</h3>
+      <p>Un serpentín sucio ahoga tu equipo: trabaja el doble y enfría la mitad.</p>
     </div>
-    <ul class="pila">
-      <li><span>Limpieza profunda del serpentín interior</span><span>$200</span></li>
-      <li><span>Limpieza del condensador exterior</span><span>$125</span></li>
-      <li><span>Inspección completa de tu equipo</span><span>$100</span></li>
-    </ul>
-    <p>Pagas la limpieza de adentro… <b>¡y la de afuera va gratis!</b> Aire más frío y más limpio, menos consumo de luz y sin averías caras en plena temporada alta.</p>
-    <a class="btn" href="sms:+16786306719?&amp;body=COOLTECH">MANDA «COOLTECH» Y RECLAMA TU REGALO
-      <small>Toca aquí: se abre tu mensajero con la palabra lista. O escribe al 678-630-6719</small>
-    </a>
+    <div class="dolor">
+      <h3>💡 El recibo de luz sube y sube</h3>
+      <p>Cada mes pagas de más por un equipo forzado que consume energía de sobra.</p>
+    </div>
+    <div class="dolor">
+      <h3>🔥 El miedo a quedarte sin aire</h3>
+      <p>Los equipos no se mueren en invierno: se mueren en el día más caliente del año, cuando todos los técnicos están ocupados.</p>
+    </div>
   </div>
 
-  <div class="grid">
-    <div class="card">
-      <h3>🎁 Inspección de regalo</h3>
-      <p>Con tu limpieza, la inspección completa de tu equipo va <b>de regalo</b>.</p>
-      <p class="big">Valor $100</p>
+  <h2 class="sec">Todo esto recibes por $125</h2>
+  <div class="pila-card">
+    <ul class="pila">
+      <li>
+        <div class="fila"><b>Limpieza profunda del serpentín interior</b><b>$200</b></div>
+        <p>El corazón del sistema limpio: vuelve el frío fuerte y el aire limpio a toda la casa.</p>
+      </li>
+      <li>
+        <div class="fila"><b>Limpieza del condensador exterior</b><b>$125</b></div>
+        <p>La unidad de afuera respira otra vez: menos esfuerzo, menos consumo, más años de vida.</p>
+      </li>
+      <li>
+        <div class="fila"><b>Inspección completa de tu equipo — DE REGALO</b><b>$100</b></div>
+        <p>Sabes exactamente en qué estado está tu sistema, antes de que un problema chico se vuelva uno caro.</p>
+      </li>
+    </ul>
+    <div class="total"><span>VALOR TOTAL</span><span>$425</span></div>
+    <div style="text-align:center">
+      <a class="btn" href="sms:+16786306719?&amp;body=COOLTECH">RECLAMAR MI CUPO — MANDAR «COOLTECH»
+        <small>Quedan 8 cupos a este precio. Cuando se acaben, vuelve a $400.</small>
+      </a>
     </div>
+  </div>
+
+  <h2 class="sec">Así de fácil es</h2>
+  <div class="pasos">
+    <div class="paso"><div class="n">1</div><p><b>Manda «COOLTECH»</b> al 678-630-6719. Un texto, diez segundos.</p></div>
+    <div class="paso"><div class="n">2</div><p><b>Agendamos tu visita</b> en el horario que te convenga.</p></div>
+    <div class="paso"><div class="n">3</div><p><b>Tu aire queda como nuevo</b> y tú sabes exactamente cómo está tu equipo.</p></div>
+  </div>
+
+  <h2 class="sec">Y todavía hay más</h2>
+  <div class="grid">
     <div class="card">
       <h3>🤝 Refiere y gana</h3>
       <p>Refiere a un vecino y gana <b>$125 en servicios e inspección</b> para tu propio equipo.</p>
       <p class="big">$125 en servicios</p>
     </div>
     <div class="card">
-      <h3>🏠 Plan anual</h3>
-      <p>Únete al plan de mantenimiento anual y <b>tu primera visita completa va por la casa</b>. Tus $125 de hoy se acreditan completos si te unes en 30 días.</p>
-      <p class="big">Primera visita gratis</p>
+      <h3>🏠 Plan anual de mantenimiento</h3>
+      <p>Si te unes en 30 días, <b>tus $125 se acreditan completos</b> al plan — y si te unes hoy, <b>tu primera visita completa va por la casa</b>.</p>
+      <p class="big">Tu dinero no se pierde: se convierte</p>
     </div>
   </div>
 
-  <section class="servicios">
-    <h3>También hacemos</h3>
-    <p><b>Instalación</b> de sistemas completos y mini splits · <b>Reparación</b> y diagnóstico · <b>Mantenimiento</b> preventivo por temporada. Trabajo con garantía y precios que puedes verificar: lo que ves es lo que pagas.</p>
-  </section>
+  <h2 class="sec">Nuestra garantía es la verdad</h2>
+  <div class="honesto">
+    <h3>Precios que aguantan una búsqueda en Google</h3>
+    <p>Cada precio de esta página es nuestro precio real, el que cobramos todos los días. Verifícalo donde quieras: el valor es $425, el paquete cuesta $400, y hoy — solo las primeras 8 casas — pagas $125. <b>Lo que ves es lo que pagas.</b></p>
+  </div>
+
+  <h2 class="sec">Preguntas rápidas</h2>
+  <div class="faq">
+    <h3>¿El precio es por sistema?</h3>
+    <p>Sí: $125 por cada sistema. Si tu casa tiene dos equipos, cada uno lleva su limpieza completa.</p>
+    <h3>¿Qué pasa cuando se acaben las 8 casas?</h3>
+    <p>La limpieza completa vuelve a su precio de paquete: $400. Por eso el cupo se reclama con un texto, no con una llamada larga.</p>
+    <h3>¿A qué zonas llegan?</h3>
+    <p>Gainesville y alrededores. Manda «COOLTECH» con tu dirección y te confirmamos tu cupo.</p>
+    <h3>¿También instalan y reparan?</h3>
+    <p>Sí: instalación de sistemas completos y mini splits, reparación y diagnóstico, y mantenimiento por temporada.</p>
+  </div>
+
+  <div class="cierre">
+    <a class="btn" href="sms:+16786306719?&amp;body=COOLTECH">MANDAR «COOLTECH» AL 678-630-6719
+      <small>Tu aire como nuevo por $125. Eso es todo lo que hay que hacer.</small>
+    </a>
+  </div>
 
 </div>
 
 <footer>
-  <p>¿Listo? Llama o escribe:</p>
+  <p>¿Prefieres llamar?</p>
   <p><a class="tel" href="tel:+16786306719">678-630-6719</a></p>
   <p>COOLTECHSOLUTIONS · Gainesville, GA y alrededores</p>
 </footer>
