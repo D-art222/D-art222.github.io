@@ -84,6 +84,27 @@
   footer{ border-top:1px solid var(--linea); padding:22px; text-align:center; color:var(--hueso2); font-size:12.5px; }
   .cargando{ text-align:center; color:var(--hueso2); padding:50px 0; font-size:15px; }
   @media (max-width:600px){ .lector{ padding:26px 19px; } h1.titulo{ font-size:27px; } .tarjeta{ padding:24px 19px; } }
+
+  /* Audiolibros */
+  .al-selector{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+  .al-selector button{flex:1;min-width:200px;padding:16px;border-radius:12px;border:1px solid var(--linea);background:var(--negro2);color:var(--hueso);font-family:'Archivo',sans-serif;font-size:16px;font-weight:700;cursor:pointer;text-align:left}
+  .al-selector button.on{background:var(--rojo);color:#fff;border-color:var(--rojo)}
+  .al-ahora{font-weight:700;margin:6px 0 14px}
+  .al-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+  .al-col{background:var(--negro2);border:1px solid var(--linea);border-radius:14px;padding:18px}
+  .al-col h3{font-family:'Playfair Display',serif;margin-bottom:12px}
+  #al-audio{width:100%;margin:10px 0}
+  #al-lista{list-style:none;max-height:55vh;overflow:auto}
+  #al-lista li{display:flex;gap:10px;padding:10px;border-radius:9px;cursor:pointer;line-height:1.4}
+  #al-lista li:hover{background:var(--negro3)} #al-lista li.activa{background:#2a1114;outline:1px solid var(--rojo)}
+  #al-lista .num{color:var(--rojo2);font-weight:800}
+  #al-texto{max-height:70vh;overflow:auto;line-height:1.65;padding-right:6px}
+  #al-texto h3,#al-texto h4{font-family:'Playfair Display',serif;margin:18px 0 8px}
+  #al-texto p{margin:8px 0}
+  .al-tabs{display:none;gap:10px;margin:12px 0}
+  .al-tabs button{flex:1;padding:13px;border-radius:10px;border:1px solid var(--linea);background:var(--negro2);color:var(--hueso);font-weight:700;cursor:pointer}
+  .al-tabs button.on{background:var(--rojo);color:#fff}
+  @media(max-width:760px){.al-grid{grid-template-columns:1fr}.al-tabs{display:flex}.oculta-movil{display:none}main{max-width:100%}}
 </style>
 </head>
 <body>
@@ -151,6 +172,25 @@
     <h2 class="seccion">La biblioteca</h2>
     <p class="suave" style="margin-bottom:20px">Síntesis original de cada libro, en nuestras palabras — nunca el texto del libro. Crédito siempre a su autor: Alex Hormozi.</p>
     <div id="libros"></div>
+
+    <h2 class="seccion" style="margin-top:38px">🎧 Audiolibros de la destilación</h2>
+    <p class="suave">Escucha y lee al mismo tiempo: a un lado el audio, al otro la destilación en nuestras palabras. Elige qué libro estás leyendo o escuchando:</p>
+    <div class="al-selector">
+      <button data-libro="ofertas">📕 Ofertas de $100M</button>
+      <button data-libro="money">📗 Money Models</button>
+    </div>
+    <p class="al-ahora" id="al-ahora"></p>
+    <div class="al-tabs"><button data-al-tab="audio" class="on">🎧 Audio</button><button data-al-tab="texto">📄 Texto</button></div>
+    <div class="al-grid">
+      <div class="al-col" id="al-col-audio"><h3>🎧 Audio</h3>
+        <p class="suave" id="al-estado">Toca una parte para escuchar.</p>
+        <audio id="al-audio" controls preload="none"></audio>
+        <ul id="al-lista"></ul>
+      </div>
+      <div class="al-col oculta-movil" id="al-col-texto"><h3>📄 Destilación — lee mientras suena</h3>
+        <div id="al-texto"></div>
+      </div>
+    </div>
     <div id="zona-caps" style="display:none">
       <button class="btn sec chico" id="btn-volver-libros">← Todos los libros</button>
       <h2 class="seccion" id="libro-titulo" style="margin-top:16px"></h2>
@@ -185,6 +225,8 @@
     <div id="lista-accesos"></div>
   </section>
 </main>
+<script src="audiolibros/money-partes.js"></script>
+<script src="audiolibros/app.js"></script>
 
 <footer>ZIMO · Biblioteca privada de David Cruz Sorto — Mind Unchained · «No pienses como todos. Piensa por ti.»</footer>
 
@@ -373,6 +415,7 @@ $("form-codigo").addEventListener("submit", async (ev) => {
 /* ---------- Biblioteca ---------- */
 let librosCargados = false;
 async function cargarLibros(){
+  if(window.__iniciarAudiolibros && !window.__alIniciado){window.__alIniciado=true;window.__iniciarAudiolibros();}
   if(librosCargados) return; librosCargados = true;
   const cont = $("libros"); cont.innerHTML = "";
   const snap = await getDocs(query(collection(db, "books"), orderBy("order")));
